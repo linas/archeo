@@ -27,6 +27,8 @@
 ; ---------------------------------------------------------------------------
 
 (define archeo-cogserver (CogServerNode archeo-cogserver-url))
+(cog-set-value! archeo-cogserver (Predicate "*-telnet-port-*") (FloatValue archeo-cogserver-telnet-port))
+(cog-set-value! archeo-cogserver (Predicate "*-web-port-*") (FloatValue archeo-cogserver-web-port))
 (cog-set-value! archeo-cogserver (Predicate "*-start-*") (VoidValue))
 
 (define archeo-storage (RocksStorage archeo-storage-url))
