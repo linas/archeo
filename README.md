@@ -287,4 +287,5 @@ That is, it "works", but is woefully incomplete.
 HOWTO (Prototype)
 -----------------
 The earlier version 0.0.6 sqlite3+python+flask prototype is in the
-[`src`](src) directory. See the README there for HOWTO instructions.
+[`attic/src`](attic/src) directory. See the README there for HOWTO
+instructions.
