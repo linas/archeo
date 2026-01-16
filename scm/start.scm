@@ -18,12 +18,16 @@
 ; ---------------------------------------------------------------------------
 ; Configuration
 
-(define archeo-storage-url "rocks:///home-ceph/admin/archeo/enfield")
-(define archeo-cogserver-url "cogserver://localhost:17002:18081:0")
+; (define archeo-storage-url "rocks:///home-ceph/admin/archeo/enfield")
+(define archeo-storage-url "rocks:///tmp/foo")
+(define archeo-cogserver-url "cogserver://localhost")
+(define archeo-cogserver-telnet-port 17002)
+(define archeo-cogserver-web-port 18081)
 
 ; ---------------------------------------------------------------------------
 
 (define archeo-cogserver (CogServerNode archeo-cogserver-url))
+(cog-set-value! archeo-cogserver (Predicate "*-start-*") (VoidValue))
 
 (define archeo-storage (RocksStorage archeo-storage-url))
 
