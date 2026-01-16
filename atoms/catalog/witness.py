@@ -102,7 +102,7 @@ class file_witness:
 		if not fh.is_file():
 			raise ValueError("No such file")
 
-		# Stat the file before touching te atomspace. This might
+		# Stat the file before touching the atomspace. This might
 		# cause more exceptions to be thrown, I guess.
 		fstat = fh.stat()
 
