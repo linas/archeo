@@ -3,10 +3,10 @@ AtomSpace Version
 This directory contains the AtomSpace version of the file witnessing tool.
 
 ### Motivation
-After prototyping versin 0.0.6 in python+flask+sqlite3, I've decided
+After prototyping version 0.0.6 in python+flask+sqlite3, I've decided
 to continue the rest of the development using the AtomSpace instead of
 sqlite3, but keeping the python+flask tech stack. The reason for this
-change is given in the [similarity-README](../src/similarity/README.md).
+change is given in the [similarity-README](../attic/src/similarity/README.md).
 
 ### Status
 Works. Minimalistic. Does everything the earlier sqlite3 version did.
