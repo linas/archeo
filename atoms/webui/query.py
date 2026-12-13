@@ -5,7 +5,7 @@
 
 from datetime import datetime
 
-from opencog.atomspace import AtomSpace, get_thread_atomspace
+from opencog.atomspace import AtomSpace, set_thread_atomspace, get_thread_atomspace
 from opencog.type_constructors import *
 from opencog.storage import *
 from opencog.storage_rocks import *
@@ -22,7 +22,9 @@ def storage_open(storage_url):
 		return
 
 	space = AtomSpace()
-	push_default_atomspace(space)
+	# Note: push_default_atomspace() is gone; set_thread_atomspace() is the
+	# current equivalent.
+	set_thread_atomspace(space)
 
 	storage = RocksStorageNode(storage_url)
 	cog_open(storage)
@@ -47,7 +49,8 @@ def storage_close():
 	global storage
 	cog_close(storage)
 	storage = False
-	pop_default_atomspace()
+	# Note: pop_default_atomspace() is gone, and has no equivalent: the
+	# new API merely sets the current atomspace; there is nothing to pop.
 
 # -------------------------------------------------------------------------
 
