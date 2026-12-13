@@ -5,9 +5,8 @@
 
 from datetime import datetime
 
-from opencog.atomspace import AtomSpace
+from opencog.atomspace import AtomSpace, get_thread_atomspace
 from opencog.type_constructors import *
-from opencog.exec import execute_atom
 from opencog.storage import *
 from opencog.storage_rocks import *
 
@@ -71,7 +70,7 @@ def find_duplicates(keyword, min_num_dups) :
 					IntervalLink(NumberNode (str(min_num_dups)), NumberNode("-1")))),
 				VariableNode("$prop"))
 
-	r = execute_atom(get_default_atomspace(), q)
+	r = get_thread_atomspace().execute(q)
 
 	# Unpack the listing, convert it to a python list
 	proplist = []
@@ -121,7 +120,7 @@ def flatten_decoded_urls(urlnode) :
 			EdgeLink(PredicateNode("filepath"), ListLink(urlnode, VariableNode("$path"))),
 			EdgeLink(PredicateNode("filename"), ListLink(urlnode, VariableNode("$name"))))
 
-	execute_atom(get_default_atomspace(), q)
+	get_thread_atomspace().execute(q)
 
 # This function flattens the decoded-URL structure into the simpler
 # generic edge form. It flattens *all* of them, in one go.
@@ -201,7 +200,7 @@ def get_fileinfo_from_keywords(**kwargs) :
 		TypedVariableLink(VariableNode("$URL"), TypeNode("ItemNode")),
 		pat, VariableNode("$URL"))
 
-	r = execute_atom(get_default_atomspace(), q)
+	r = get_thread_atomspace().execute(q)
 	ndupes = len(r.to_list())
 	infolist = []
 	for url in r.to_list() :
@@ -237,7 +236,7 @@ def get_fileinfo_from_url(url) :
 			VariableNode("$predicate"),
 			VariableNode("$property"))
 
-	r = execute_atom(get_default_atomspace(), q)
+	r = get_thread_atomspace().execute(q)
 
 	# Convert the atomese batch of props hanging off the URL
 	# to a python dict.
