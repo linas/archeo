@@ -3,7 +3,6 @@
 #
 # Database query shim for the webui for Archeo.
 
-import threading
 from datetime import datetime
 
 from opencog.atomspace import AtomSpace
@@ -20,7 +19,6 @@ def storage_open(storage_url):
 	global storage
 
 	# If already open, do nothing.
-	threading.Lock()
 	if storage :
 		return
 
