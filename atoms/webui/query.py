@@ -9,6 +9,9 @@ from opencog.atomspace import AtomSpace, set_thread_atomspace, get_thread_atomsp
 from opencog.type_constructors import *
 from opencog.storage import *
 from opencog.storage_rocks import *
+# Note: cog_open/load_atomspace/cog_close are gone from the python
+# bindings; reach them through the embedded Scheme API instead.
+from opencog.scheme import scheme_eval
 
 # -------------------------------------------------------------------------
 
@@ -27,12 +30,13 @@ def storage_open(storage_url):
 	set_thread_atomspace(space)
 
 	storage = RocksStorageNode(storage_url)
-	cog_open(storage)
+	scheme_eval('(use-modules (opencog) (opencog persist) (opencog persist-rocks))')
+	scheme_eval('(cog-open %s)' % storage)
 
 	# We're just going to bulk-load everything. This won't scale
 	# for large DB's, but its OK for now.
 	start = datetime.now()
-	load_atomspace()
+	scheme_eval('(load-atomspace)')
 	end = datetime.now()
 	elapsed = end - start
 	print("Done loading AtomSpace. Loaded", len(space), "atoms in", elapsed, "secs")
@@ -47,7 +51,7 @@ def storage_open(storage_url):
 
 def storage_close():
 	global storage
-	cog_close(storage)
+	scheme_eval('(cog-close %s)' % storage)
 	storage = False
 	# Note: pop_default_atomspace() is gone, and has no equivalent: the
 	# new API merely sets the current atomspace; there is nothing to pop.
