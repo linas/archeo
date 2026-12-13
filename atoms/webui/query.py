@@ -161,6 +161,13 @@ pred_from_key = {}
 for k,v in key_from_pred.items() :
 	pred_from_key[v] = k
 
+# Some filenames in the catalog are not valid UTF-8; they read back as
+# surrogate-escaped strings. Such strings cannot be written into an HTML
+# response (which is UTF-8), so sanitize them to replacement characters
+# for display. The real name bytes remain intact in the AtomSpace.
+def display_name(s):
+	return s.encode('UTF-8', 'surrogateescape').decode('UTF-8', 'replace')
+
 # Given a LinkValue containing Atomese edges, convert those
 # edges to a python dictionary.
 def props_to_dict(listatom) :
@@ -171,7 +178,7 @@ def props_to_dict(listatom) :
 		#print("property", outlist[0], outlist[1])
 		pred = outlist[0].name
 		if pred in key_from_pred:
-			fileinfo[key_from_pred[pred]] = outlist[1].name
+			fileinfo[key_from_pred[pred]] = display_name(outlist[1].name)
 
 	return fileinfo
 
@@ -242,7 +249,7 @@ def get_fileinfo_from_url(url) :
 	# Convert the atomese batch of props hanging off the URL
 	# to a python dict.
 	fileinfo = props_to_dict(r)
-	fileinfo['url'] = url
+	fileinfo['url'] = display_name(url)
 
 	return fileinfo
 
