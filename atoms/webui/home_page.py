@@ -37,7 +37,7 @@ def config_db(conffile) :
 	config = ConfigParser()
 
 	try:
-		config.readfp(open(conffile))
+		config.read_file(open(conffile))
 	except:
 		print("Fatal error: cannot find config file: " + conffile)
 		sys.exit(errno.EINTR);
