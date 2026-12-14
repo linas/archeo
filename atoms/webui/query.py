@@ -62,23 +62,38 @@ def storage_close():
 # in order to make it to the cut.
 def find_duplicates(keyword, min_num_dups) :
 
-	q = QueryLink(
-			AndLink(
+	# Find all (URL, property) pairs for this property, grouped by the
+	# property value. Grouping is done by a GroupByValue, which is set as
+	# the result container of the Meet: each grounding (a LinkValue of
+	# ($URL, $prop)) is added to the container, and a unary key function
+	# extracts its $prop component; groundings with equal keys share a
+	# bucket. (See examples/query/group-by-key.scm in the atomspace repo.)
+	# Buckets with at least min_num_dups members are duplicates; return
+	# the property value of each.
+
+	space = get_thread_atomspace()
+
+	meet = Meet(
+			VariableList(VariableNode("$URL"), VariableNode("$prop")),
+			Present(
 				EdgeLink(PredicateNode(pred_from_key[keyword]),
-					ListLink(VariableNode ("$URL"), VariableNode("$prop"))),
-				GroupLink(
-					VariableNode("$prop"),
-					IntervalLink(NumberNode (str(min_num_dups)), NumberNode("-1")))),
-				VariableNode("$prop"))
+					ListLink(VariableNode("$URL"), VariableNode("$prop")))))
 
-	r = get_thread_atomspace().execute(q)
+	keyfn = Lambda(
+			VariableList(VariableNode("$A")),
+			ElementOfLink(NumberNode("1"), VariableNode("$A")))
 
-	# Unpack the listing, convert it to a python list
+	space.set_value(meet, meet, GroupByValue(keyfn))
+
+	r = space.execute(meet)
+
+	# The Meet has closed the GroupByValue; its contents are the buckets.
 	proplist = []
-	for hi in r.to_list() :
-		itemnode = hi.to_list()[0]
-		itemname = itemnode.name
-		proplist.append(itemname)
+	for bucket in r.to_list() :
+		if len(bucket) >= min_num_dups :
+			# Every member of a bucket shares the same property value;
+			# take it from the first grounding, the ($URL, $prop) pair.
+			proplist.append(bucket.to_list()[0].to_list()[1].name)
 
 	return proplist
 
